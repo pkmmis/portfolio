@@ -1,0 +1,590 @@
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 80px;
+  background: #0a0e27;
+  position: relative;
+  overflow: hidden;
+}
+
+.universe-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  opacity: 0.8;
+}
+
+.universe-scene {
+  width: 100%;
+  height: 100%;
+}
+
+.universe-fallback {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.stars, .stars2, .stars3 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+
+.stars {
+  background-image: 
+    radial-gradient(2px 2px at 20px 30px, #eee, transparent),
+    radial-gradient(2px 2px at 60px 70px, rgba(255,255,255,0.8), transparent),
+    radial-gradient(1px 1px at 50px 50px, #fff, transparent),
+    radial-gradient(1px 1px at 80px 10px, rgba(255,255,255,0.6), transparent),
+    radial-gradient(2px 2px at 90px 40px, #eee, transparent),
+    radial-gradient(1px 1px at 130px 80px, rgba(255,255,255,0.8), transparent),
+    radial-gradient(1px 1px at 160px 30px, #fff, transparent),
+    radial-gradient(2px 2px at 20px 30px, hsl(54, 72%, 35%), transparent),
+    radial-gradient(2px 2px at 60px 70px, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1px 1px at 50px 50px, #ff0707, transparent),
+    radial-gradient(1px 1px at 80px 10px, rgba(255,255,255,0.6), transparent),
+    radial-gradient(2px 2px at 90px 40px, #00c51a, transparent),
+    radial-gradient(1px 1px at 130px 80px, rgba(255,255,255,0.8), transparent),
+    radial-gradient(1px 1px at 160px 30px, #fff, transparent);
+  background-repeat: repeat;
+  background-size: 200px 100px;
+  animation: sparkle 200s linear infinite;
+}
+
+.stars2 {
+  background-image: 
+    radial-gradient(2px 2px at 30px 20px, rgba(99, 102, 241, 0.8), transparent),
+    radial-gradient(1px 1px at 70px 60px, rgba(139, 92, 246, 0.6), transparent),
+    radial-gradient(2px 2px at 100px 90px, rgba(99, 102, 241, 0.8), transparent);
+  background-repeat: repeat;
+  background-size: 650px 750px;
+  animation: sparkle 150s linear infinite;
+}
+
+.stars3 {
+  background-image: 
+    radial-gradient(1px 1px at 40px 50px, rgba(255,255,255,0.4), transparent),
+    radial-gradient(1px 1px at 120px 30px, rgba(255,255,255,0.5), transparent);
+  background-repeat: repeat;
+  background-size: 300px 200px;
+  animation: sparkle 100s linear infinite;
+}
+
+@keyframes sparkle {
+  from { transform: translateY(0); }
+  to { transform: translateY(-200px); }
+}
+
+.hero-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.hero-text {
+  color: white;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-greeting {
+  font-size: 1.5rem;
+  font-weight: 400;
+  margin-bottom: 0.5rem;
+  opacity: 0.9;
+  font-family: 'Poppins', sans-serif;
+}
+
+.hero-name {
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, #fff 0%, #e0e7ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-family: 'Poppins', sans-serif;
+  position: relative;
+}
+
+.hero-title {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  color: #e0e7ff;
+  font-family: 'Poppins', sans-serif;
+}
+
+.hero-description {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin-bottom: 2rem;
+  opacity: 0.9;
+  max-width: 500px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 12px 30px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+  font-family: 'Poppins', sans-serif;
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+.premium-btn {
+  position: relative;
+  z-index: 1;
+}
+
+.btn-text {
+  position: relative;
+  z-index: 2;
+}
+
+.btn-shine {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  transition: left 0.5s;
+}
+
+.premium-btn:hover .btn-shine {
+  left: 100%;
+}
+
+.btn-primary {
+  background: white;
+  color: var(--primary-color);
+  box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 15px 40px rgba(255, 255, 255, 0.4);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: white;
+  border: 2px solid white;
+  backdrop-filter: blur(10px);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.8);
+}
+
+.hero-social {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.social-link-3d {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  transform-style: preserve-3d;
+}
+
+.social-link-3d:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.hero-image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+.hero-image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* OUTER RING (STATIC CONTAINER) */
+.image-ring {
+  position: relative;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 🔥 ROTATING BORDER ONLY */
+.image-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    #6366f1,
+    #22d3ee,
+    #a855f7,
+    #6366f1
+  );
+  animation: spin 12s linear infinite;
+  filter: blur(1px);
+}
+
+/* INNER IMAGE HOLDER (STATIC) */
+/* INNER IMAGE HOLDER */
+.image-wrapper {
+  position: relative;
+  width: 270px;
+  height: 270px;
+  border-radius: 50%;
+  background: #0a0e27;
+  overflow: hidden;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ✅ IMAGE – SAFE, NO CUT */
+.image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;   /* 🔥 MAIN FIX */
+  border-radius: 50%;
+}
+
+/* ROTATION KEYFRAME */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .image-ring {
+    width: 260px;
+    height: 260px;
+  }
+
+  .image-wrapper {
+    width: 220px;
+    height: 220px;
+  }
+}
+
+/* ⚡ BORDER FLOW */
+@keyframes electricBorder {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ⚡ TEXT PULSE */
+@keyframes electricText {
+  from {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  to {
+    transform: scale(1.12);
+    filter: brightness(1.6);
+  }
+}
+
+/* ===============================
+   HERO BASE
+   =============================== */
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 80px;
+  background: #0a0e27;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ===============================
+   BACKGROUND
+   =============================== */
+
+.universe-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.8;
+}
+
+/* ===============================
+   CONTAINER
+   =============================== */
+
+.hero-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+/* ===============================
+   TEXT (DESKTOP – AS IT IS)
+   =============================== */
+
+.hero-text {
+  color: white;
+  z-index: 2;
+}
+
+.hero-greeting {
+  font-size: 1.5rem;
+  font-weight: 400;
+  margin-bottom: 0.5rem;
+  opacity: 0.9;
+}
+
+.hero-name {
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, #fff, #e0e7ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-title {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  color: #e0e7ff;
+}
+
+.hero-description {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  max-width: 500px;
+  opacity: 0.9;
+}
+
+/* ===============================
+   BUTTONS & SOCIAL
+   =============================== */
+
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.hero-social {
+  display: flex;
+  gap: 1.5rem;
+}
+
+/* ===============================
+   IMAGE (DESKTOP SAFE)
+   =============================== */
+
+.hero-image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+}
+
+/* ===============================
+   📱 MOBILE TEXT UPDATE ONLY
+   =============================== */
+
+@media (max-width: 768px) {
+
+  /* LAYOUT */
+  .hero-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 2.5rem;
+  }
+
+  .hero-text {
+    align-items: center;
+  }
+
+  /* GREETING */
+  .hero-greeting {
+    font-size: 1.2rem;
+    margin-bottom: 0.4rem;
+  }
+
+  /* NAME – MOST IMPORTANT */
+  .hero-name {
+    font-size: 2.1rem;          /* 🔥 readable on phone */
+    line-height: 1.2;
+    margin-bottom: 0.6rem;
+  }
+
+  /* TITLE */
+  .hero-title {
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+  }
+
+  /* DESCRIPTION */
+  .hero-description {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    max-width: 100%;
+    padding: 0 6px;
+  }
+
+  /* BUTTONS */
+  .hero-buttons {
+    justify-content: center;
+    gap: 0.8rem;
+  }
+
+  .btn {
+    padding: 10px 22px;
+    font-size: 0.9rem;
+  }
+
+  /* SOCIAL */
+  .hero-social {
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .social-link-3d {
+    width: 44px;
+    height: 44px;
+    font-size: 1rem;
+  }
+
+  /* IMAGE SPACING */
+  .hero-image {
+    margin-top: 20px;
+  }
+}
+
+
+
+/* ===============================
+   🌈 COLORFUL TYPING TEXT
+   =============================== */
+
+.typing-color-wrapper {
+  font-size: 1.8rem;          /* 🔥 Desktop / Laptop – bada */
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  font-family: 'Poppins', sans-serif;
+
+  /* 🌈 Animated Gradient Text */
+  background: linear-gradient(
+    90deg,
+    #22d3ee,
+    #6366f1,
+    #a855f7,
+    #ff006e,
+    #22d3ee
+  );
+  background-size: 400% 400%;
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+
+  /* ✨ Glow */
+  text-shadow:
+    0 0 12px rgba(99,102,241,0.6),
+    0 0 28px rgba(168,85,247,0.6);
+
+  /* 🎬 Smooth color animation */
+  animation: typingGradientFlow 6s linear infinite;
+}
+
+/* 🌈 Gradient movement */
+@keyframes typingGradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 📱 Mobile */
+@media (max-width: 768px) {
+  .typing-color-wrapper {
+    font-size: 1.6rem;     /* 🔥 Mobile pe bhi bada */
+    letter-spacing: 2px;
+    text-align: center;
+  }
+}
+
+/* 📱 Small phones */
+@media (max-width: 480px) {
+  .typing-color-wrapper {
+    font-size: 1.7rem;
+  }
+}
